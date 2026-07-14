@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doceria e Salgateria Dona Cidinha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .modal-active {
+            display: flex !important;
+        }
+    </style>
+    <!--colocando o logo aba do site-->
+    <link rel="icon" type="image/x-icon" href="img/imglogoF">
+
+</head>
+
+<body class="bg-amber-50 text-stone-800 font-sans">
+
+    <header class="bg-amber-100 shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+            <a href="#" class="flex-1 md:flex-initial">
+                <h1 class="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-amber-800 tracking-wide">
+                    Doceria e Salgateria Dona Cidinha
+                </h1>
+            </a>
+
+            <nav class="hidden md:flex gap-8 font-semibold text-amber-900 ml-auto">
+                <a href="#quem-somos" class="hover:text-amber-600 transition">Quem Somos</a>
+                <a href="#produtos" class="hover:text-amber-600 transition">Produtos</a>
+                <a href="#fale-conosco" class="hover:text-amber-600 transition">Fale Conosco</a>
+            </nav>
+
+            <button id="menu-btn" onclick="toggleMenu()"
+                class="md:hidden text-amber-800 hover:text-amber-600 focus:outline-none ml-4">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <nav id="mobile-menu"
+            class="hidden bg-amber-100 border-t border-amber-200 md:hidden flex flex-col px-6 py-4 gap-3 font-semibold text-amber-900">
+            <a href="#quem-somos" onclick="toggleMenu()" class="hover:text-amber-600 transition">Quem Somos</a>
+            <a href="#produtos" onclick="toggleMenu()" class="hover:text-amber-600 transition">Produtos</a>
+            <a href="#fale-conosco" onclick="toggleMenu()" class="hover:text-amber-600 transition">Fale Conosco</a>
+        </nav>
+    </header>
+
+    <button onclick="toggleCarrinho()"
+        class="fixed bottom-6 right-6 z-50 bg-amber-600 hover:bg-amber-700 text-white p-4 rounded-full shadow-2xl transition-transform hover:scale-110 flex items-center justify-center">
+        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+        <span
+            class="cart-count absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
+    </button>
+
+    <section id="quem-somos" class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-3xl text-center">
+            <h2 class="text-3xl font-serif font-bold text-amber-800 mb-6">Nossa História</h2>
+            <div class="w-16 h-1 bg-amber-500 mx-auto mb-6"></div>
+            <p class="text-lg text-stone-600 leading-relaxed">
+                A história da <strong>Dona Cidinha</strong> começou na cozinha de casa, com o aroma inconfundível de
+                bolos frescos e salgados dourados que reuniam toda a vizinhança. Com receitas guardadas a sete chaves e
+                passadas de geração em geração, nosso amor pela culinária artesanal transformou-se em um ponto de
+                encontro para quem não abre mão do verdadeiro sabor caseiro. Cada doce e cada salgado que preparamos
+                leva um pedacinho desse carinho, garantindo momentos deliciosos e inesquecíveis para a sua mesa.
+            </p>
+        </div>
+    </section>
+
+    <section id="produtos" class="py-16 px-4 bg-amber-50">
+        <div class="container mx-auto">
+
+            <div class="mb-16">
+                <h2 class="text-3xl font-serif font-bold text-amber-800 text-center mb-4">Salgados Irresistíveis</h2>
+                <p class="text-center text-stone-500 mb-10">Fritos na hora e assados com muito recheio</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="./img/coxinhafrango.jpeg"
+                            alt="Coxinha de Frango" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Coxinha de Frango</h3>
+                                <p class="text-sm text-stone-500 mt-1">Massa de batata ultra cremosa com recheio de
+                                    frango desfiado temperado.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 8,00</span>
+                                <button onclick="adicionarAoCarrinho('Coxinha de Frango', 8.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=400&q=80"
+                            alt="Kibe Especial" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Kibe Recheado</h3>
+                                <p class="text-sm text-stone-500 mt-1">Kibe fofinho por dentro, crocante por fora com
+                                    recheio cremoso de requeijão.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 8,50</span>
+                                <button onclick="adicionarAoCarrinho('Kibe Recheado', 8.50)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="./img/pastelcarne.jpeg"
+                            alt="Pastel de Feira" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Pastel de Carne</h3>
+                                <p class="text-sm text-stone-500 mt-1">Pastel de vento frito na hora com carne moída
+                                    extremamente temperada.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 9,00</span>
+                                <button onclick="adicionarAoCarrinho('Pastel de Carne', 9.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=400&q=80"
+                            alt="Empada de Palmito" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Empada de Palmito</h3>
+                                <p class="text-sm text-stone-500 mt-1">Massa podre que derrete na boca com recheio
+                                    cremoso de palmito selecionado.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 7,50</span>
+                                <button onclick="adicionarAoCarrinho('Empada de Palmito', 7.50)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80"
+                            alt="Pão de Queijo" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Pão de Queijo</h3>
+                                <p class="text-sm text-stone-500 mt-1">Receita mineira autêntica com muito queijo
+                                    canastra de verdade.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 5,00</span>
+                                <button onclick="adicionarAoCarrinho('Pão de Queijo', 5.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80"
+                            alt="Bolinho de Bacalhau" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Bolinho de Bacalhau</h3>
+                                <p class="text-sm text-stone-500 mt-1">Tradição e sabor com bacalhau legítimo e tempero
+                                    verde fresco.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 10,00</span>
+                                <button onclick="adicionarAoCarrinho('Bolinho de Bacalhau', 10.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=400&q=80"
+                            alt="Enroladinho de Presunto" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Folhado Presunto & Queijo</h3>
+                                <p class="text-sm text-stone-500 mt-1">Massa folhada leve e crocante recheada com frios
+                                    selecionados.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 8,00</span>
+                                <button onclick="adicionarAoCarrinho('Folhado Presunto & Queijo', 8.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400&q=80"
+                            alt="Enroladinho de Salsicha" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Enroladinho de Salsicha</h3>
+                                <p class="text-sm text-stone-500 mt-1">Clássico irresistível com massa macia e salsicha
+                                    de alta qualidade.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 6,50</span>
+                                <button onclick="adicionarAoCarrinho('Enroladinho de Salsicha', 6.50)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-3xl font-serif font-bold text-amber-800 text-center mb-4">Doces Momentos</h2>
+                <p class="text-center text-stone-500 mb-10">O toque de doçura que seu dia merece</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80"
+                            alt="Bolo de Chocolate" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Fatia de Bolo Belga</h3>
+                                <p class="text-sm text-stone-500 mt-1">Massa úmida de chocolate com recheio e cobertura
+                                    de brigadeiro belga gourmet.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 14,00</span>
+                                <button onclick="adicionarAoCarrinho('Fatia Bolo Belga', 14.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80"
+                            alt="Donut Especial" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Donut Recheado</h3>
+                                <p class="text-sm text-stone-500 mt-1">Rosquinha americana super fofinha com generoso
+                                    recheio de doce de leite.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 10,00</span>
+                                <button onclick="adicionarAoCarrinho('Donut Doce de Leite', 10.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=400&q=80"
+                            alt="Torta de Limão" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Torta de Limão</h3>
+                                <p class="text-sm text-stone-500 mt-1">Massa amanteigada crocante com creme cítrico de
+                                    limão e merengue tostado.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 12,00</span>
+                                <button onclick="adicionarAoCarrinho('Torta de Limão', 12.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="./img/pudim.jpeg"
+                            alt="Pudim de Leite" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Pudim da Vovó</h3>
+                                <p class="text-sm text-stone-500 mt-1">O tradicional pudim de leite condensado, lisinho,
+                                    cremoso e com calda brilhante.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 8,50</span>
+                                <button onclick="adicionarAoCarrinho('Pudim da Vovó', 8.50)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&w=400&q=80"
+                            alt="Macarons" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Trio de Macarons</h3>
+                                <p class="text-sm text-stone-500 mt-1">Delicados doces franceses de farinha de amêndoas
+                                    com recheios sortidos.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 15,00</span>
+                                <button onclick="adicionarAoCarrinho('Trio Macarons', 15.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=400&q=80"
+                            alt="Brigadeiros Gourmet" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Combo Brigadeiro (4un)</h3>
+                                <p class="text-sm text-stone-500 mt-1">Quatro brigadeiros gourmet super cremosos
+                                    envoltos em granulado nobre.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 12,00</span>
+                                <button onclick="adicionarAoCarrinho('Combo Brigadeiro', 12.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=80"
+                            alt="Cupcake de Frutas Vermelhas" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Cupcake Red Velvet</h3>
+                                <p class="text-sm text-stone-500 mt-1">Massa de baunilha vermelha aveludada recheada com
+                                    mousse de cream cheese.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 11,00</span>
+                                <button onclick="adicionarAoCarrinho('Cupcake Red Velvet', 11.00)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&w=400&q=80"
+                            alt="Croissant" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-stone-800">Croissant de Nutella</h3>
+                                <p class="text-sm text-stone-500 mt-1">Croissant folhado super crocante recheado
+                                    generosamente com creme de avelã.</p>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <span class="text-amber-700 font-bold text-lg">R$ 13,50</span>
+                                <button onclick="adicionarAoCarrinho('Croissant Nutella', 13.50)"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="fale-conosco" class="py-16 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl font-serif font-bold text-amber-800 text-center mb-10">Fale Conosco & Faça seu Pedido
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                <div class="bg-amber-50 p-6 rounded-2xl shadow-sm border border-amber-100">
+                    <h3 class="text-xl font-bold text-amber-950 mb-4"><i
+                            class="fa-regular fa-paper-plane mr-2"></i>Mande uma Mensagem</h3>
+                    <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-600 mb-1">Nome Completo</label>
+                            <input type="text" required
+                                class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-600 mb-1">E-mail</label>
+                            <input type="email" required
+                                class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-stone-600 mb-1">Mensagem</label>
+                            <textarea rows="4" required
+                                class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 rounded-lg transition">Enviar
+                            Mensagem</button>
+                    </form>
+                </div>
+
+                <div
+                    class="bg-amber-50 p-6 rounded-2xl shadow-sm border border-amber-100 flex flex-col justify-between h-full">
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-950 mb-4"><i
+                                class="fa-solid fa-truck-fast mr-2"></i>Calcular Frete</h3>
+                        <p class="text-stone-600 text-sm mb-4">Veja onde estamos localizados e simule a entrega para o
+                            seu CEP!</p>
+
+                        <div class="w-full h-44 rounded-lg overflow-hidden mb-4 border border-stone-300">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0658300247656!2d-46.6557621245785!3d-23.564245978796856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f943179a437e1!2sAv.%20Paulista%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                                class="w-full h-full border-0" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input id="cep-input" type="text" placeholder="Digite seu CEP (Ex: 01311-000)"
+                                class="flex-1 px-4 py-2 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <button onclick="calcularFrete()"
+                                class="bg-amber-800 hover:bg-amber-950 text-white px-4 rounded-lg font-bold transition">Calcular</button>
+                        </div>
+                    </div>
+
+                    <div id="frete-resultado"
+                        class="mt-4 p-3 bg-amber-100 rounded-lg text-amber-950 text-center font-semibold hidden">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-stone-900 text-stone-300 py-12 px-4 relative">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+
+            <div>
+                <h3 class="text-xl font-serif font-bold text-white mb-2">Doceria e Salgateria Dona Cidinha</h3>
+                <p class="text-sm text-stone-400">© 2026 Todos os direitos reservados. Feito com amor.</p>
+            </div>
+
+            <div class="flex gap-6 text-2xl">
+                <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-amber-500 transition"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <div class="fixed bottom-24 right-4 z-50">
+            <div vw class="enabled">
+                <div vw-access-button class="active"></div>
+                <div vw-plugin-wrapper>
+                    <div class="vw-plugin-top-wrapper"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-saida" class="fixed inset-0 bg-black bg-opacity-60 z-50 items-center justify-center hidden px-4">
+        <div
+            class="bg-white rounded-2xl p-6 max-w-md w-full relative text-center shadow-2xl border-4 border-amber-500 animate-bounce-short">
+            <button onclick="fecharModal()"
+                class="absolute top-3 right-3 text-stone-500 hover:text-stone-800 text-xl font-bold">×</button>
+            <span class="text-6xl">😋</span>
+            <h3 class="text-2xl font-serif font-bold text-amber-800 mt-4">Fique e ganhe uma!</h3>
+            <p class="text-stone-600 mt-2">Use o cupom <span
+                    class="font-bold bg-amber-200 text-amber-800 px-2 py-1 rounded">CIDINHA10</span> e ganhe **20% de
+                desconto** no seu primeiro pedido pelo nosso WhatsApp!</p>
+            <div class="mt-6 flex gap-4 justify-center">
+                <button onclick="fecharModal()"
+                    class="px-5 py-2 border border-stone-300 text-stone-600 rounded-lg hover:bg-stone-50 transition">Voltar</button>
+                //whatsaap
+                <a href="https://wa.me/5511977666473?text=Quero%20meu%20desconto"
+                    class="px-5 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold transition flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Resgatar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="carrinho-sidebar"
+        class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        <div class="p-4 border-b border-stone-200 flex justify-between items-center bg-amber-100">
+            <h3 class="text-lg font-bold text-amber-900"><i class="fa-solid fa-basket-shopping mr-2"></i>Seu Carrinho
+            </h3>
+            <button onclick="toggleCarrinho()" class="text-stone-600 hover:text-stone-900 text-2xl font-bold">×</button>
+        </div>
+
+        <div id="carrinho-itens" class="p-4 flex-1 overflow-y-auto space-y-4">
+            <p class="text-stone-500 text-center py-8">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="p-4 border-t border-stone-200 bg-stone-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-stone-600 font-semibold">Subtotal:</span>
+                <span id="carrinho-total" class="text-xl font-bold text-amber-850">R$ 0,00</span>
+            </div>
+            <button onclick="finalizarPedido()"
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Enviar Pedido via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let carrinho = [];
+
+        // Abre / Fecha o carrinho lateral
+        function toggleCarrinho() {
+            const sidebar = document.getElementById('carrinho-sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        // Abre / Fecha o menu mobile hambúrguer
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Adiciona um item ao carrinho
+        function adicionarAoCarrinho(nome, preco) {
+            const itemExistente = carrinho.find(item => item.nome === nome);
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({ nome, preco, quantidade: 1 });
+            }
+            atualizarInterfaceCarrinho();
+        }
+
+        // Soma ou subtrai itens do carrinho
+        function alterarQuantidade(nome, quantidade) {
+            const item = carrinho.find(item => item.nome === nome);
+            if (item) {
+                item.quantidade += quantidade;
+                if (item.quantidade <= 0) {
+                    carrinho = carrinho.filter(i => i.nome !== nome);
+                }
+            }
+            atualizarInterfaceCarrinho();
+        }
+
+        // Atualiza a interface do carrinho e o contador flutuante
+        function atualizarInterfaceCarrinho() {
+            const containerItens = document.getElementById('carrinho-itens');
+            const totalElemento = document.getElementById('carrinho-total');
+            const contadores = document.querySelectorAll('.cart-count');
+
+            if (carrinho.length === 0) {
+                containerItens.innerHTML = '<p class="text-stone-500 text-center py-8">Seu carrinho está vazio.</p>';
+                totalElemento.innerText = 'R$ 0,00';
+                contadores.forEach(cont => cont.classList.add('hidden'));
+                return;
+            }
+
+            containerItens.innerHTML = carrinho.map(item => `
+                <div class="flex justify-between items-center border-b border-stone-100 pb-3">
+                    <div class="flex-1 col">
+                        <h4 class="font-bold text-stone-800 text-sm">${item.nome}</h4>
+                        <span class="text-amber-700 font-semibold text-sm">R$ ${item.preco.toFixed(2)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="alterarQuantidade('${item.nome}', -1)" class="w-6 h-6 bg-stone-200 hover:bg-stone-300 rounded font-bold text-sm">-</button>
+                        <span class="font-bold text-stone-800 text-sm">${item.quantidade}</span>
+                        <button onclick="alterarQuantidade('${item.nome}', 1)" class="w-6 h-6 bg-stone-200 hover:bg-stone-300 rounded font-bold text-sm">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            const totalItens = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+
+            totalElemento.innerText = `R$ ${subtotal.toFixed(2)}`;
+
+            contadores.forEach(cont => {
+                cont.innerText = totalItens;
+                cont.classList.remove('hidden');
+            });
+        }
+
+        // Converte os dados do carrinho e cria o link WhatsApp
+        function finalizarPedido() {
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+
+            let mensagem = `*Novo Pedido - Dona Cidinha*\n\n`;
+            carrinho.forEach(item => {
+                mensagem += `• ${item.quantidade}x *${item.nome}* - (R$ ${(item.preco * item.quantidade).toFixed(2)})\n`;
+            });
+
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            mensagem += `\n*Total do Pedido:* R$ ${total.toFixed(2)}`;
+
+            const url = `https://wa.me/5511999999999?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        // Simula o frete de forma reativa
+        function calcularFrete() {
+            const cep = document.getElementById('cep-input').value.trim();
+            const resultado = document.getElementById('frete-resultado');
+
+            if (cep === "") {
+                alert("Por favor, digite um CEP válido.");
+                return;
+            }
+
+            resultado.classList.remove('hidden');
+            resultado.innerHTML = `Calculando...`;
+
+            setTimeout(() => {
+                resultado.innerHTML = `🚚 Entrega para o CEP ${cep}: <br><span class="text-green-700 font-bold">R$ 7,90</span> (Prazo: 30 a 50 min)`;
+            }, 1000);
+        }
+
+        // Lógica do Modal de Intenção de Saída
+        function fecharModal() {
+            document.getElementById('modal-saida').classList.remove('modal-active');
+        }
+
+        document.addEventListener('mouseleave', function (e) {
+            if (e.clientY < 20) {
+                document.getElementById('modal-saida').classList.add('modal-active');
+            }
+        });
+    </script>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+
+</html>
